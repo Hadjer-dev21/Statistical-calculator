@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatiCalc</title>
+  </head>
+  <body>
+    <header class="site-header">
+    <a class="brand" href="#">Stat<span></span></a>
+    <p>Your Smart Statistic Calculator</p>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <p class="eyeBrow">STATISTICs MADE SIMPLE</p>
+        <h1>UNDERSTAND YOUR DATA</h1>
+        <p>Enter a list of values or a frequency table to calculate the main descriptive statistics.</p>
+        
+      </section>
+
+      <section class="calculator card" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyeBrow">STEP 01</p>
+            <h2 id="input-title">Enter your data</h2>
+          </div>
+          <span class="status-pill">Ready To Calculate</span>
+        </div>
+
+        <div class="tabs" role="group" aria-label="data input method">
+          <button class="tabs" id="simple-tab" type="button" aria-pressed="true">Simple data</button><button  id="frequency-tab" type="button" aria-pressed="false">frequency table</button>
+          
+        </div>
+
+        <div id="simple-panel" class="input-panel">
+          <label for="simple-input">Values (separate with commas or spaces)</label>
+          <textarea id="simple-input" rows="3" placeholder="Example: 10, 12, 14, 16, 18"></textarea>
+          <p class="hint">Each number is treated as one observation.</p>
+          
+        </div>
+
+        <div id="frequency-panel" class="input-panel" hidden>
+          <p class="hint">Enter one value (x) and its frequency (n) per row</p>
+          <div class="table-wrap">
+            <table class="entry-table">
+              <thead><tr><th scope="col">Value (x)</th><th scope="col">Frequency (n)</th></tr></thead>
+              <tbody id="frequency-rows">
+                <tr>
+                  <td><input class="value-input" type="number" step="any" aria-label="Value row 1" placeholder="0"></td>
+                  <td><input class="frequency-input" type="number" min="0" step="1" aria-label="Frequency row 1" placeholder="8"></td>
+                </tr>
+
+                <tr>
+                  <td><input class="value-input" type="number" step="any" aria-label="Value row 2" placeholder="1" ></td>
+                  <td><input class="frequency-input" type="number" min="0" step="1" aria-label="Frequency row 2" placeholder="14"></td>
+                  
+                </tr>
+
+                <tr>
+                  <td><input class="value-input" type="number" step="any" aria-label="Value row 3" placeholder="2" ></td>
+                  <td><input class="frequency-input" type="number" min="0" step="1" aria-label="Frequency row 3" placeholder="12"></td>
+                  
+                </tr>
+                
+              </tbody>
+              
+            </table>
+            
+          </div>
+          <button class="button-button-light" id="add-row" type="button">+Add row</button>
+          
+        </div>
+
+        <div class="actions">
+          <button class="button button-primary" id="calculate-button" type="button">Calculate Statistics</button>
+          <button class="button button-light" id="clear-button" type="button">Clear</button>
+          
+        </div>
+        <p id="error-message" class="error" role="alert" aria-live="polite"></p>
+
+      </section>
+
+      <section class="results card" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyeBrow">STEP 02</p>
+              <h2 id="results-title">YOUR RESULTS</h2>
+            </div>
+          <span class="status-pill status-muted" id="sample-size">n = - </span>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-item"><p>Mean</p><strong id="mean-result">-</strong></article>
+          <article class="result-item"><p>Mean absolute deviation</p><strong id="mad-result">-</strong></article>
+          <article class="result-item"><p>Mode</p><strong id="mode-result">-</strong></article>
+          <article class="result-item"><p>Median</p><strong id="median-result">-</strong></article>
+          <article class="result-item"><p>Range</p><strong id="range-result">-</strong></article>
+          <article class="result-item"><p>First Quartile(Q1)</p><strong id="q1-result">-</strong></article>
+          <article class="result-item"><p>Third Quartile(Q3)</p><strong id="q3-result">-</strong></article>
+          <article class="result-item"><p>Interquartile Range(IQR)</p><strong id="iqr-result">-</strong></article>
+          
+          <article class="result-item"><p>Variance</p><strong id="variance-result">-</strong></article>
+          <article class="result-item"><p>Standard deviation</p><strong id="std-result">-</strong></article>
+          <article class="result-item"><p>Coefficient of Variation</p><strong id="cv-result">-</strong></article>
+          <article class="result-item"><p>Minimum/Maximum</p><strong id="minmax-result">-</strong></article>
+        </div>
+
+        <p class="hint">Variance and Standard deviation use the population formula(divide by n).Results are rounded to 4 decimal places.</p>
+        
+      </section>
+
+      <section class="steps-card" aria-labelledby="steps-title">
+        <p class="eyeBrow">STEP 03</p>
+        <h2 id="steps-title">Calculation steps</h2>
+        <div id="steps-content" class="steps-content">
+          <p class="hint">Your calculation steps will appear here after you calculate.</p>
+          
+        </div>
+        
+      </section>
+
+      <footer class="page-footer">
+      <p>StatCalc '*' A Student Learning Project.</p></footer>
+
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
